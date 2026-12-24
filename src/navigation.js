@@ -69,13 +69,6 @@ const NAVIGATION_DATA = [
         "Get in touch with us.",
         group: "About"
     },
-    {
-        title: "Blog",
-        href: "/blog",
-        description:
-        "Read blog posts from our team.",
-        group: "About"
-    },
 ]
 
 export default NAVIGATION_DATA

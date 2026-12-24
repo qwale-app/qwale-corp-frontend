@@ -15,19 +15,9 @@ import { Switch } from '../components/ui/switch'
 import NAVIGATION_DATA from '../navigation'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 
-import teamService from '../services/team'
-import { setTeam } from '../reducers/teamReducer'
-
-import { login } from '../reducers/loginReducer'
-
-import { setOwned } from '../reducers/blogReducer'
-import blogService from '../services/blog'
-
-import { useDispatch } from 'react-redux'
 import { QwaleIcon } from "./Icons"
 
 const Navbar = (props) => {
-    const dispatch = useDispatch()
     const [lightMode, setLightMode] = React.useState(true)
 
     const switchMode = (state) => {
@@ -38,19 +28,6 @@ const Navbar = (props) => {
     React.useEffect(() => {
         const theme = window.localStorage.getItem('qwaleHomeTheme')
         if(theme) setLightMode(theme=="light")
-
-        const user = window.localStorage.getItem('loggedQwaleEmployee')
-        if(user) {
-            dispatch(login(JSON.parse(user)))
-            teamService.setToken(JSON.parse(user).token)
-            blogService
-                .getOwnedPosts()
-                .then(ownedBlogs => dispatch(setOwned(ownedBlogs)))
-        }
-
-        teamService
-            .getAll()
-            .then(initialTeam => dispatch(setTeam(initialTeam)))
     },[])
 
     const { pathname } = useLocation();
